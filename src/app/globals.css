@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Creator Page design system
+  --------------------------
+  All colors, fonts and radii live here. To change the accent color of the
+  whole app, edit --accent (and its lighter/darker partners) below.
+*/
+@theme {
+  --color-canvas: #f7f5f1; /* soft warm page background */
+  --color-surface: #ffffff; /* cards */
+  --color-ink: #16150f; /* main text */
+  --color-ink-soft: #57544b; /* secondary text */
+  --color-ink-faint: #8f8b80; /* hints, placeholders */
+  --color-line: #e7e3da; /* borders */
+  --color-accent: #1f5c4a; /* deep emerald */
+  --color-accent-hover: #174a3b;
+  --color-accent-soft: #e6efe9;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-serif), ui-serif, Georgia, serif;
+
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(22 21 15 / 0.04), 0 8px 24px -12px rgb(22 21 15 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(22 21 15 / 0.04), 0 24px 48px -24px rgb(22 21 15 / 0.25);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-accent-soft);
+}
+
+/* Smooth open/close for FAQ items */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
