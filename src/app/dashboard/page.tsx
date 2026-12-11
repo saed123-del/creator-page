@@ -46,10 +46,10 @@ export default async function DashboardPage() {
                   <p className="shrink-0 font-semibold">{formatPrice(p.price, p.currency)}</p>
                 </div>
                 <p className="mt-1 truncate text-sm text-ink-faint">/p/{p.slug}</p>
-                <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+                <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-5">
                   <CopyLinkButton path={`/p/${p.slug}`} />
                   <ButtonLink href={`/dashboard/products/${p.id}/edit`} variant="secondary" size="sm">Edit</ButtonLink>
-                  <ButtonLink href={`/p/${p.slug}`} target="_blank" variant="ghost" size="sm">View</ButtonLink>
+                  <ButtonLink href={`/p/${p.slug}`} target="_blank" variant="ghost" size="sm" className="px-3">View</ButtonLink>
                   <DeleteButton productId={p.id} productName={p.name} />
                 </div>
               </div>

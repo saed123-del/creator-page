@@ -12,7 +12,7 @@ export function DeleteButton({ productId, productName }: { productId: string; pr
 
   if (!confirming) {
     return (
-      <Button variant="ghost" size="sm" className="text-danger hover:bg-danger-soft hover:text-danger" onClick={() => setConfirming(true)}>
+      <Button variant="danger-ghost" size="sm" className="px-3" onClick={() => setConfirming(true)}>
         Delete
       </Button>
     );

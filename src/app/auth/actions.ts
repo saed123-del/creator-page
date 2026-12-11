@@ -19,7 +19,9 @@ function friendlyAuthError(message: string) {
   if (m.includes("email not confirmed")) return "Please confirm your email first. Check your inbox for the link we sent.";
   if (m.includes("already registered")) return "An account with this email already exists. Try logging in instead.";
   if (m.includes("rate limit")) return "Too many attempts. Please wait a minute and try again.";
+  if (m.includes("email address") && m.includes("invalid")) return "That email address doesn't look right. Please check it.";
   if (m.includes("password")) return message;
+  console.error("Auth error:", message);
   return "Something went wrong. Please try again.";
 }
 

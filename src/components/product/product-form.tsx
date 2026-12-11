@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import { CURRENCIES } from "@/lib/currencies";
 import { prepareImage } from "@/lib/image";
 import { createClient } from "@/lib/supabase/client";
@@ -104,13 +104,38 @@ export function ProductForm({ userId, action, defaults = {}, submitLabel }: Prop
     return result;
   }, {});
 
+  // Hide a field's error as soon as the user starts fixing it.
+  const [fixed, setFixed] = useState<{ state: FormState; names: Set<string> }>({ state, names: new Set() });
+  const fixedNames = fixed.state === state ? fixed.names : new Set<string>();
+  const markFixed = (name: string) => setFixed({ state, names: new Set(fixedNames).add(name) });
+
   const v = { ...defaults, ...state.values };
-  const e = state.fieldErrors ?? {};
+  const e = Object.fromEntries(
+    Object.entries(state.fieldErrors ?? {}).filter(([name]) => !fixedNames.has(name)),
+  ) as NonNullable<FormState["fieldErrors"]>;
   const previewUrl = localPreview ?? (imagePath === defaults.image_path ? defaults.image_url ?? null : null);
   const busyLabel = step === "uploading" ? "Uploading photo…" : "Saving…";
 
   return (
-    <form action={formAction} noValidate className="space-y-6">
+    <form
+      noValidate
+      className="space-y-6"
+      onInput={(event) => {
+        const name = (event.target as unknown as HTMLInputElement).name;
+        if (name) markFixed(name);
+      }}
+      onChange={(event) => {
+        const name = (event.target as unknown as HTMLInputElement).name;
+        if (name) markFixed(name);
+      }}
+      onSubmit={(event) => {
+        // Submit without React's automatic form reset, so everything the
+        // user typed stays in place if a field needs fixing.
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        startTransition(() => formAction(formData));
+      }}
+    >
       {state.error && <Alert>{state.error}</Alert>}
 
       <Section title="Your product">
@@ -120,6 +145,7 @@ export function ProductForm({ userId, action, defaults = {}, submitLabel }: Prop
           onError={setImageError}
           onSelect={(f) => {
             setImageError(undefined);
+            markFixed("image_path");
             setFile(f);
             setLocalPreview(URL.createObjectURL(f));
           }}

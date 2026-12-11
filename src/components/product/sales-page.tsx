@@ -2,6 +2,7 @@ import Link from "next/link";
 import { formatPrice } from "@/lib/format";
 import { productImageUrl, type Product } from "@/lib/products";
 import { SocialIcon } from "./social-icons";
+import { StickyBuyBar } from "./sticky-buy-bar";
 
 type Cta = { label: string; href: string; external: boolean; icon?: string };
 
@@ -31,9 +32,11 @@ function contactLinks(p: Product, pageUrl: string) {
   return links;
 }
 
-function CtaButton({ cta, className = "" }: { cta: Cta; className?: string }) {
+function CtaButton({ cta, className = "", id, tabIndex }: { cta: Cta; className?: string; id?: string; tabIndex?: number }) {
   return (
     <a
+      id={id}
+      tabIndex={tabIndex}
       href={cta.href}
       {...(cta.external ? { target: "_blank", rel: "noopener noreferrer nofollow" } : {})}
       className={`inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-accent px-8 text-base font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
@@ -50,7 +53,7 @@ export function SalesPage({ product: p, pageUrl }: { product: Product; pageUrl: 
   const price = formatPrice(p.price, p.currency);
 
   return (
-    <div className="min-h-screen pb-28 lg:pb-0">
+    <div className="min-h-screen pb-24 lg:pb-0">
       <main className="mx-auto grid max-w-6xl gap-8 px-0 sm:px-8 sm:pt-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-16">
         {/* Photo */}
         <div className="lg:sticky lg:top-16 lg:self-start">
@@ -68,9 +71,9 @@ export function SalesPage({ product: p, pageUrl }: { product: Product; pageUrl: 
           <h1 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{p.name}</h1>
           <p className="mt-5 text-3xl font-semibold tracking-tight">{price}</p>
 
-          <CtaButton cta={cta} className="mt-8 hidden w-full lg:flex" />
+          <CtaButton cta={cta} id="buy" className="mt-8 flex w-full" />
           {p.purchase_method === "payment_link" && (
-            <p className="mt-3 hidden text-center text-xs text-ink-faint lg:block">You&apos;ll complete payment on the seller&apos;s checkout page.</p>
+            <p className="mt-3 text-center text-xs text-ink-faint">You&apos;ll complete payment on the seller&apos;s checkout page.</p>
           )}
 
           <div className="mt-10 border-t border-line pt-8">
@@ -117,15 +120,15 @@ export function SalesPage({ product: p, pageUrl }: { product: Product; pageUrl: 
       </main>
 
       {/* Sticky buy bar on phones */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 px-5 py-3 backdrop-blur lg:hidden">
+      <StickyBuyBar targetId="buy">
         <div className="mx-auto flex max-w-xl items-center gap-4">
           <div className="min-w-0">
             <p className="truncate text-xs text-ink-faint">{p.name}</p>
             <p className="font-semibold">{price}</p>
           </div>
-          <CtaButton cta={cta} className="ml-auto h-12 flex-1 px-5 text-sm" />
+          <CtaButton cta={cta} tabIndex={-1} className="ml-auto h-12 flex-1 px-5 text-sm" />
         </div>
-      </div>
+      </StickyBuyBar>
     </div>
   );
 }

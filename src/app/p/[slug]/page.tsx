@@ -42,9 +42,10 @@ async function Product({ params }: { params: PageProps<"/p/[slug]">["params"] })
   // Count the visit after the page is sent, so it never slows the page down.
   const isPrefetch = h.get("next-router-prefetch") || h.get("purpose") === "prefetch";
   if (!isPrefetch) {
+    const supabase = await createClient();
     after(async () => {
-      const supabase = await createClient();
-      await supabase.rpc("increment_product_view", { p_slug: slug });
+      const { error } = await supabase.rpc("increment_product_view", { p_slug: slug });
+      if (error) console.error("Could not count page view", error.message);
     });
   }
 

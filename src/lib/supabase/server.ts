@@ -1,10 +1,14 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { getSupabaseEnv } from "./env";
 
 /** Supabase client for Server Components, Server Actions and Route Handlers. */
 export async function createClient() {
+  // Data from Supabase is always live, so this work happens at request time
+  // (Supabase checks the clock to see whether the login has expired).
+  await connection();
   const { url, key } = getSupabaseEnv();
   const cookieStore = await cookies();
 
