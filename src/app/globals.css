@@ -1,34 +1,38 @@
 @import "tailwindcss";
 
 /*
-  Creator Page design system
-  --------------------------
-  All colors, fonts and radii live here. To change the accent color of the
-  whole app, edit --accent (and its lighter/darker partners) below.
+  Creator Page design system: "Bold tech"
+  ---------------------------------------
+  Dark canvas, a violet → blue gradient accent and crisp sans-serif type.
+  All colors live here. To re-theme the app, edit these values.
 */
 @theme {
-  --color-canvas: #f7f5f1; /* soft warm page background */
-  --color-surface: #ffffff; /* cards */
-  --color-ink: #16150f; /* main text */
-  --color-ink-soft: #57544b; /* secondary text */
-  --color-ink-faint: #8f8b80; /* hints, placeholders */
-  --color-line: #e7e3da; /* borders */
-  --color-accent: #1f5c4a; /* deep emerald */
-  --color-accent-hover: #174a3b;
-  --color-accent-soft: #e6efe9;
-  --color-danger: #b42318;
-  --color-danger-soft: #fdecea;
+  --color-canvas: #08080c; /* page background */
+  --color-surface: #111118; /* cards */
+  --color-surface-2: #181822; /* inputs, raised areas */
+  --color-ink: #f5f5f7; /* main text */
+  --color-ink-soft: #a1a1b0; /* secondary text */
+  --color-ink-faint: #6b6b7b; /* hints */
+  --color-line: rgb(255 255 255 / 0.08); /* borders */
+  --color-accent: #7c5cff; /* violet */
+  --color-accent-2: #3b82f6; /* blue, gradient end */
+  --color-accent-hover: #6a48ff;
+  --color-accent-soft: rgb(124 92 255 / 0.14);
+  --color-danger: #ff5c7a;
+  --color-danger-soft: rgb(255 92 122 / 0.12);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --radius-card: 1.25rem;
-  --shadow-soft: 0 1px 2px rgb(22 21 15 / 0.04), 0 8px 24px -12px rgb(22 21 15 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(22 21 15 / 0.04), 0 24px 48px -24px rgb(22 21 15 / 0.25);
+  --shadow-soft: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 30px 80px -30px rgb(124 92 255 / 0.45);
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
@@ -38,13 +42,56 @@ body {
 }
 
 ::selection {
-  background: var(--color-accent-soft);
+  background: rgb(124 92 255 / 0.35);
 }
 
-/* Smooth open/close for FAQ items */
+/* Headings: tight, confident sans-serif */
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* Signature gradient, used for primary buttons and highlighted words */
+@utility bg-brand {
+  background-image: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
+}
+@utility text-brand {
+  background-image: linear-gradient(135deg, #a78bfa 0%, #7c5cff 45%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Faint grid + glow behind hero sections */
+@utility bg-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+}
+
+/* Cards with a subtle gradient border */
+@utility card-glow {
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    linear-gradient(160deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.03) 40%, rgb(124 92 255 / 0.35)) border-box;
+  border: 1px solid transparent;
+}
+
 details > summary {
   list-style: none;
 }
 details > summary::-webkit-details-marker {
   display: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
 }

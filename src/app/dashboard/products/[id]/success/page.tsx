@@ -18,7 +18,7 @@ export default async function SuccessPage({ params, searchParams }: PageProps<"/
 
   return (
     <div className="mx-auto max-w-xl text-center">
-      <div className="mx-auto grid size-16 place-items-center rounded-full bg-accent text-2xl text-white shadow-lift">✓</div>
+      <div className="bg-brand mx-auto grid size-16 place-items-center rounded-full text-2xl text-white shadow-lift">✓</div>
       <h1 className="mt-6 font-display text-4xl sm:text-5xl">{updated ? "Changes saved" : "Your page is live!"}</h1>
       <p className="mt-3 text-ink-soft">
         {updated ? "Your page is updated. The link hasn't changed." : "Share this link in your bio, stories or messages."}

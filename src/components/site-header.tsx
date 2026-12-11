@@ -5,7 +5,7 @@ import { Logo } from "./ui/logo";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line/60 bg-canvas/80 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-line bg-canvas/70 backdrop-blur-xl">
       <Container className="flex h-16 items-center justify-between">
         <Logo />
         <nav className="hidden items-center gap-8 text-sm text-ink-soft md:flex">

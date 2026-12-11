@@ -13,7 +13,7 @@ const proFeatures = ["Custom domain", "Remove Creator Page branding", "More them
 
 function Check() {
   return (
-    <svg viewBox="0 0 20 20" className="mt-0.5 size-5 shrink-0 text-accent" fill="currentColor" aria-hidden>
+    <svg viewBox="0 0 20 20" className="mt-0.5 size-5 shrink-0 text-accent-2" fill="currentColor" aria-hidden>
       <path
         fillRule="evenodd"
         d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z"
@@ -34,10 +34,11 @@ export function Pricing() {
         </div>
 
         <div className="mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-2">
-          <div className="flex flex-col rounded-[var(--radius-card)] border border-accent/30 bg-surface p-8 shadow-soft">
+          <div className="relative flex flex-col rounded-[var(--radius-card)] border border-accent/40 bg-surface p-8 shadow-lift">
+            <div className="bg-brand pointer-events-none absolute inset-x-8 -top-px h-px" />
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold">Free</h3>
-              <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">Early access</span>
+              <span className="bg-brand rounded-full px-3 py-1 text-xs font-medium text-white">Early access</span>
             </div>
             <p className="mt-5 font-display text-5xl">
               $0<span className="font-sans text-base text-ink-faint"> / month</span>
@@ -55,7 +56,7 @@ export function Pricing() {
             </ButtonLink>
           </div>
 
-          <div className="flex flex-col rounded-[var(--radius-card)] border border-line bg-canvas p-8">
+          <div className="flex flex-col rounded-[var(--radius-card)] border border-line bg-white/[0.02] p-8">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold">Pro</h3>
               <span className="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-soft">Coming soon</span>

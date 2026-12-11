@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 export default function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
   return (
     <div className="flex min-h-screen flex-col">
-      <Suspense fallback={<div className="h-16 border-b border-line/70 bg-surface" />}>
+      <Suspense fallback={<div className="h-16 border-b border-line" />}>
         <Header />
       </Suspense>
       <main className="flex-1 py-10 sm:py-14">

@@ -39,7 +39,7 @@ function CtaButton({ cta, className = "", id, tabIndex }: { cta: Cta; className?
       tabIndex={tabIndex}
       href={cta.href}
       {...(cta.external ? { target: "_blank", rel: "noopener noreferrer nofollow" } : {})}
-      className={`inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-accent px-8 text-base font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
+      className={`inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-brand px-8 text-base font-medium text-white shadow-[0_10px_40px_-10px_rgb(124_92_255/0.7)] transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
     >
       {cta.icon && <SocialIcon name={cta.icon} />}
       {cta.label}
@@ -84,7 +84,7 @@ export function SalesPage({ product: p, pageUrl }: { product: Product; pageUrl: 
           {/* Seller */}
           <section id="contact" className="mt-10 scroll-mt-8 rounded-[var(--radius-card)] border border-line bg-surface p-6 shadow-soft">
             <div className="flex items-center gap-4">
-              <div className="grid size-12 shrink-0 place-items-center rounded-full bg-accent-soft font-display text-2xl text-accent">
+              <div className="bg-brand grid size-12 shrink-0 place-items-center rounded-full font-display text-xl text-white">
                 {p.seller_name.trim().charAt(0).toUpperCase()}
               </div>
               <div>

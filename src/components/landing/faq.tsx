@@ -29,7 +29,7 @@ const faqs = [
 
 export function Faq() {
   return (
-    <section id="faq" className="scroll-mt-20 border-t border-line/70 bg-surface py-20 lg:py-28">
+    <section id="faq" className="scroll-mt-20 border-t border-line py-20 lg:py-28">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
         <div>
           <p className="text-sm font-medium text-accent">FAQ</p>

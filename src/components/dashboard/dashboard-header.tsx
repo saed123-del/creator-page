@@ -5,7 +5,7 @@ import { Logo } from "../ui/logo";
 
 export function DashboardHeader({ email }: { email: string }) {
   return (
-    <header className="border-b border-line/70 bg-surface">
+    <header className="sticky top-0 z-30 border-b border-line bg-canvas/70 backdrop-blur-xl">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Logo />
         <div className="flex items-center gap-2">
