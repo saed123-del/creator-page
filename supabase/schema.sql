@@ -46,6 +46,11 @@ drop trigger if exists products_set_updated_at on public.products;
 create trigger products_set_updated_at before update on public.products
   for each row execute function public.set_updated_at();
 
+-- Table permissions. Newer Supabase projects don't grant these automatically.
+-- Row Level Security (below) still decides WHICH rows each person can touch.
+grant select on public.products to anon, authenticated;
+grant insert, update, delete on public.products to authenticated;
+
 -- 2. SECURITY RULES (Row Level Security) ------------------------------
 -- Anyone may READ product pages (they are public sales pages).
 -- Only the owner may create, change or delete their own products.
