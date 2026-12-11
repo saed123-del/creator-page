@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Creator Page
 
-## Getting Started
+Create a beautiful product sales page in under a minute and share one link.
 
-First, run the development server:
+Built with **Next.js 16** (website), **Tailwind CSS 4** (styling) and **Supabase** (logins, database, image storage).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## What's where
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Folder | What it contains |
+|---|---|
+| `src/app/` | Pages. Each folder is a web address (`dashboard/new` → `/dashboard/new`). |
+| `src/app/p/[slug]/` | The public sales page, e.g. `/p/amber-candle-k3x9`. |
+| `src/app/dashboard/actions.ts` | Server code that creates, edits and deletes products. |
+| `src/app/auth/` | Sign up, log in, log out and the email-confirmation link. |
+| `src/components/` | Reusable building blocks (buttons, form, landing sections, sales page). |
+| `src/lib/` | Helpers: Supabase connection, validation rules, currencies, formatting. |
+| `src/proxy.ts` | Runs before each request: keeps people logged in and protects the dashboard. |
+| `supabase/schema.sql` | Database setup. Paste into Supabase → SQL Editor and run once. |
+| `src/app/globals.css` | Design system: colors, fonts, radii. Change `--color-accent` to re-color the app. |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Security in one paragraph
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app only uses Supabase's **publishable** key, which is designed to be public. What protects your data are the
+Row Level Security rules in `supabase/schema.sql`: anyone can *view* product pages, but only the owner can create,
+edit or delete their own products and photos. The secret (service_role) key is never used and must never be added.
 
-## Learn More
+## Run it on your computer (optional)
 
-To learn more about Next.js, take a look at the following resources:
+1. Install Node.js 20 or newer from https://nodejs.org.
+2. In this folder, copy `.env.example` to `.env.local` and fill in your two Supabase values.
+3. Run `npm install`, then `npm run dev`, and open http://localhost:3000.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Settings needed
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Name | Where to find it |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → Data API → Project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys → Publishable key |
 
-## Deploy on Vercel
+## Supabase sign-in settings
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+In Supabase → Authentication → URL Configuration, set **Site URL** to your live address (e.g. `https://creator-page.vercel.app`)
+and add `https://creator-page.vercel.app/**` (and `http://localhost:3000/**` for local testing) under **Redirect URLs**.
+This makes the confirmation email link come back to your site.
